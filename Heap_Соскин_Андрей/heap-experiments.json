@@ -1,0 +1,1190 @@
+{
+  "version": "3.0.2-pilot5",
+  "research_plan": {
+    "question": "Как удерживать лучшие k объектов потока и проверять правильность решения до окончания потока?",
+    "forecast": "При одном наборе и k убывающий порядок даст больше всего замен, возрастающий - 0, исходный - между ними",
+    "changed_factor": "порядок потока, затем k",
+    "controlled_conditions": "один набор оценок, N=12, k=3, правило (оценка, индекс)",
+    "falsification": "возрастающий порядок даст замены или убывающий даст не больше замен, чем исходный"
+  },
+  "dataset": "04-heap.json",
+  "input": [
+    9,
+    4,
+    7,
+    2,
+    6,
+    1,
+    8,
+    3,
+    5,
+    2,
+    11,
+    0
+  ],
+  "seed": 42,
+  "rows": [
+    {
+      "parameters": {
+        "k": 1,
+        "shape": "ascending"
+      },
+      "input": [
+        [
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        1
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            0
+          ]
+        ],
+        "heap": [
+          [
+            0,
+            0
+          ]
+        ],
+        "comparisons": 11,
+        "replacements": 0,
+        "peak_slots": 1,
+        "sort_comparisons": 0
+      },
+      "median_seconds": 3.875999997404733e-06,
+      "min_seconds": 3.510999999178921e-06,
+      "max_seconds": 1.0210000002786046e-05
+    },
+    {
+      "parameters": {
+        "k": 1,
+        "shape": "descending"
+      },
+      "input": [
+        [
+          11,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        1
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ]
+        ],
+        "heap": [
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 11,
+        "replacements": 10,
+        "peak_slots": 1,
+        "sort_comparisons": 0
+      },
+      "median_seconds": 4.300000000512227e-06,
+      "min_seconds": 3.6350000023332996e-06,
+      "max_seconds": 6.630999999757137e-05
+    },
+    {
+      "parameters": {
+        "k": 1,
+        "shape": "original"
+      },
+      "input": [
+        [
+          9,
+          4,
+          7,
+          2,
+          6,
+          1,
+          8,
+          3,
+          5,
+          2,
+          11,
+          0
+        ],
+        1
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ]
+        ],
+        "heap": [
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 11,
+        "replacements": 4,
+        "peak_slots": 1,
+        "sort_comparisons": 0
+      },
+      "median_seconds": 3.718000002095323e-06,
+      "min_seconds": 3.57200000067337e-06,
+      "max_seconds": 3.948999999892067e-06
+    },
+    {
+      "parameters": {
+        "k": 3,
+        "shape": "ascending"
+      },
+      "input": [
+        [
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "heap": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "comparisons": 11,
+        "replacements": 0,
+        "peak_slots": 3,
+        "sort_comparisons": 4
+      },
+      "median_seconds": 3.975000002043316e-06,
+      "min_seconds": 3.740999996892924e-06,
+      "max_seconds": 5.439000002382954e-06
+    },
+    {
+      "parameters": {
+        "k": 3,
+        "shape": "descending"
+      },
+      "input": [
+        [
+          11,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "heap": [
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 29,
+        "replacements": 9,
+        "peak_slots": 3,
+        "sort_comparisons": 2
+      },
+      "median_seconds": 6.2740000004168905e-06,
+      "min_seconds": 5.656999999104073e-06,
+      "max_seconds": 7.491999998165966e-06
+    },
+    {
+      "parameters": {
+        "k": 3,
+        "shape": "original"
+      },
+      "input": [
+        [
+          9,
+          4,
+          7,
+          2,
+          6,
+          1,
+          8,
+          3,
+          5,
+          2,
+          11,
+          0
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "heap": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 23,
+        "replacements": 6,
+        "peak_slots": 3,
+        "sort_comparisons": 2
+      },
+      "median_seconds": 5.064999999859765e-06,
+      "min_seconds": 4.778000000982274e-06,
+      "max_seconds": 5.756999996719969e-06
+    },
+    {
+      "parameters": {
+        "k": 12,
+        "shape": "ascending"
+      },
+      "input": [
+        [
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        12
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            11,
+            11
+          ]
+        ],
+        "heap": [
+          [
+            11,
+            11
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "comparisons": 25,
+        "replacements": 0,
+        "peak_slots": 12,
+        "sort_comparisons": 34
+      },
+      "median_seconds": 8.299999997518626e-06,
+      "min_seconds": 7.899999999949614e-06,
+      "max_seconds": 9.417999997651805e-06
+    },
+    {
+      "parameters": {
+        "k": 12,
+        "shape": "descending"
+      },
+      "input": [
+        [
+          11,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        12
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "heap": [
+          [
+            11,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 11,
+        "replacements": 0,
+        "peak_slots": 12,
+        "sort_comparisons": 21
+      },
+      "median_seconds": 6.188000000406646e-06,
+      "min_seconds": 5.4329999983337984e-06,
+      "max_seconds": 6.3270000012494165e-06
+    },
+    {
+      "parameters": {
+        "k": 12,
+        "shape": "original"
+      },
+      "input": [
+        [
+          9,
+          4,
+          7,
+          2,
+          6,
+          1,
+          8,
+          3,
+          5,
+          2,
+          11,
+          0
+        ],
+        12
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            11,
+            10
+          ]
+        ],
+        "heap": [
+          [
+            11,
+            10
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 17,
+        "replacements": 0,
+        "peak_slots": 12,
+        "sort_comparisons": 30
+      },
+      "median_seconds": 7.11699999911275e-06,
+      "min_seconds": 6.641999998890924e-06,
+      "max_seconds": 7.56700000081878e-06
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "original",
+        "k": 3
+      },
+      "input": [
+        [
+          9,
+          4,
+          7,
+          2,
+          6,
+          1,
+          8,
+          3,
+          5,
+          2,
+          11,
+          0
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "heap": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 23,
+        "replacements": 6,
+        "peak_slots": 3,
+        "sort_comparisons": 2
+      },
+      "median_seconds": 6.0230000009653395e-06,
+      "min_seconds": 5.082999997796378e-06,
+      "max_seconds": 4.458300000109716e-05
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "ascending",
+        "k": 3
+      },
+      "input": [
+        [
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "heap": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "comparisons": 11,
+        "replacements": 0,
+        "peak_slots": 3,
+        "sort_comparisons": 4
+      },
+      "median_seconds": 4.879000002233624e-06,
+      "min_seconds": 3.921999997658077e-06,
+      "max_seconds": 0.00015059400000083656
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "descending",
+        "k": 3
+      },
+      "input": [
+        [
+          11,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "heap": [
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 29,
+        "replacements": 9,
+        "peak_slots": 3,
+        "sort_comparisons": 2
+      },
+      "median_seconds": 6.083000002377048e-06,
+      "min_seconds": 5.759000000438164e-06,
+      "max_seconds": 8.743000002198187e-06
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "original",
+        "k": 5
+      },
+      "input": [
+        [
+          9,
+          4,
+          7,
+          2,
+          6,
+          1,
+          8,
+          3,
+          5,
+          2,
+          11,
+          0
+        ],
+        5
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "heap": [
+          [
+            3,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "comparisons": 28,
+        "replacements": 5,
+        "peak_slots": 5,
+        "sort_comparisons": 8
+      },
+      "median_seconds": 6.267000003390422e-06,
+      "min_seconds": 6.046999999398395e-06,
+      "max_seconds": 9.131000002327028e-06
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "k_zero",
+        "k": 0
+      },
+      "input": [
+        [
+          9,
+          4,
+          7,
+          2,
+          6,
+          1,
+          8,
+          3,
+          5,
+          2,
+          11,
+          0
+        ],
+        0
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [],
+        "heap": [],
+        "comparisons": 0,
+        "replacements": 0,
+        "peak_slots": 0,
+        "sort_comparisons": 0
+      },
+      "median_seconds": 2.5959999980784687e-06,
+      "min_seconds": 2.4620000012021137e-06,
+      "max_seconds": 3.359999997343266e-06
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "short",
+        "k": 3
+      },
+      "input": [
+        [
+          7,
+          4
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            4,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "heap": [
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "comparisons": 1,
+        "replacements": 0,
+        "peak_slots": 2,
+        "sort_comparisons": 1
+      },
+      "median_seconds": 1.8050000001323951e-06,
+      "min_seconds": 1.57999999927938e-06,
+      "max_seconds": 2.925000000431055e-06
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "equal",
+        "k": 2
+      },
+      "input": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        2
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "heap": [
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "comparisons": 3,
+        "replacements": 0,
+        "peak_slots": 2,
+        "sort_comparisons": 1
+      },
+      "median_seconds": 2.178000002572844e-06,
+      "min_seconds": 1.954999998332596e-06,
+      "max_seconds": 3.455999998180914e-06
+    },
+    {
+      "parameters": {
+        "phase": "research",
+        "name": "largest",
+        "k": 3
+      },
+      "input": [
+        [
+          -8,
+          -3,
+          -6,
+          -2,
+          -3
+        ],
+        3
+      ],
+      "kwargs": {},
+      "result": {
+        "items": [
+          [
+            -8,
+            0
+          ],
+          [
+            -6,
+            2
+          ],
+          [
+            -3,
+            1
+          ]
+        ],
+        "heap": [
+          [
+            -3,
+            1
+          ],
+          [
+            -8,
+            0
+          ],
+          [
+            -6,
+            2
+          ]
+        ],
+        "comparisons": 4,
+        "replacements": 0,
+        "peak_slots": 3,
+        "sort_comparisons": 4
+      },
+      "median_seconds": 2.9579999996087736e-06,
+      "min_seconds": 2.4580000008711522e-06,
+      "max_seconds": 4.467000000119015e-06
+    }
+  ]
+}

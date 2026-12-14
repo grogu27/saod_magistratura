@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практикум магистратуры: исследуйте алгоритмы в пошаговых тренажёрах или тетрадях Jupyter.">
+  <title>Алгоритмы · Практикум магистратуры</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132536'/%3E%3Cpath d='M15 44L32 17L49 44M22 34H42' fill='none' stroke='%2379d6ae' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="math.js" defer></script><script src="vendor/mathjax/tex-svg.js" defer></script><script src="visuals.js" defer></script><script src="course.js" defer></script><script src="learning-state.js" defer></script><script src="algorithms.js" defer></script><script src="journal.js" defer></script><script src="vector-kernel.js" defer></script><script src="app.js" defer></script><script src="wasm-demo.js" defer></script>
+<link rel="stylesheet" href="practice-player.css"></head>
+<body>
+  <a href="#main" class="skip">К содержанию</a>
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Алгоритмы<small>Практикум магистратуры</small></span></a>
+    <p class="nav-label">Пять обязательных работ</p>
+    <nav id="module-nav" aria-label="Темы практикума"></nav>
+    <div class="sidebar-bottom"><span class="dot"></span> Журнал в текущем браузере<br><a href="../docs/student-guide.html">Как проходить практикум</a><a href="../index.html" id="download-pack">Состав комплекта</a><a href="../index.html">Все задания и шаблоны</a></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar"><span id="breadcrumb"></span><span class="version">Версия <span id="version"></span></span></header>
+    <section class="heading"><p id="eyebrow" class="eyebrow"></p><h1 id="title"></h1><p id="subtitle" class="subtitle"></p></section>
+    <p id="journal-recovery" role="alert" hidden>Оригинал прежнего журнала защищён от перезаписи. Экспортируйте исходный JSON, затем явно очистите журнал.</p><div class="tabs" role="tablist" aria-label="Раздел занятия">
+      <button role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="true" data-tab="lab">Исследовать</button>
+      <button role="tab" id="tab-material" aria-controls="panel-material" aria-selected="false" data-tab="material" tabindex="-1">Разобраться</button>
+      <button role="tab" id="tab-task" aria-controls="panel-task" aria-selected="false" data-tab="task" tabindex="-1">Задание</button>
+      <button role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" data-tab="report" tabindex="-1">Мои эксперименты <span id="run-count">0</span></button>
+    </div>
+    <section id="panel-lab" class="panel" role="tabpanel" aria-labelledby="tab-lab">
+      <p id="storage-status" class="muted" role="status">Подготовка автосохранения…</p><button id="complete-session" type="button">Отметить тему пройденной</button><p id="scenario" class="scenario"></p>
+          <div class="research-forecast"><label for="run-forecast">Мой прогноз до шагов<textarea id="run-forecast" maxlength="20000" rows="2" placeholder="Какой ответ и затраты я ожидаю? Что опровергнет прогноз?"></textarea></label><label for="run-factor">Условия сравнения<textarea id="run-factor" maxlength="20000" rows="2" placeholder="Что я изменяю и что сохраняю одинаковым?"></textarea></label><p class="muted">После первого шага запись фиксируется для этого опыта. Для нового прогноза сбросьте запуск. Наблюдение добавьте после опыта.</p></div>
+      <section id="practice" aria-label="Разбор по шагам"></section><div class="workspace">
+        <section class="simulation" aria-label="Пошаговое объяснение">
+          <div class="simulation-head"><span><span class="dot"></span> Пошаговый эксперимент</span><span id="step-count"></span></div>
+          <div id="step-explanation" class="step-explanation"></div><div id="visual" aria-label="Состояние алгоритма"></div>
+          <div class="playback"><button id="reset" title="В начало" aria-label="В начало">↺</button><button id="previous" aria-label="Предыдущий шаг">←</button><button id="play">▶ Запустить</button><button id="next" aria-label="Следующий шаг">→</button><label class="speed-label">Скорость <select id="speed"><option value="1500">0.5×</option><option value="750" selected>1×</option><option value="300">2×</option></select></label></div>
+          <label class="scrub-label" for="scrub">Шаг</label><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Выбор шага">
+          <p id="narration" class="narration" role="status" aria-live="polite"></p>
+          <div id="prediction" class="prediction"></div>
+        </section>
+        <aside class="parameters" aria-label="Параметры эксперимента">
+          <h2>Условия опыта</h2><form id="parameters-form"><div id="parameters-fields"></div><button id="edit-data" type="button" class="edit-data">Редактировать данные в таблице</button><label for="data-input">Данные <span class="muted">JSON · альтернативный способ ввода</span></label><textarea id="data-input" rows="6" spellcheck="false"></textarea><div class="form-actions"><button type="submit" class="primary">Применить</button><button id="default-data" type="button">Исходный пример</button></div></form>
+
+      <div id="error" role="alert" hidden></div>
+          <details><summary>Как построить контрпример</summary><p id="break-hint"></p></details>
+          <p class="muted">Большие входы исследуйте в тетради Jupyter. Тренажёр хранит снимки шагов для объяснения.</p>
+        </aside>
+      </div>
+      <div id="stats" class="stats"></div>
+      <p class="measurement-note">Счётчики относятся к учебному алгоритму, не к отрисовке и хранению снимков. Слоты — аналитическая модель, не пик объектов реализации и не байты RAM. Время генерации трассы показано отдельно.</p>
+      <div id="result" class="result"></div>
+      <div id="sampling-series" hidden></div>
+      <section id="wasm-demo" class="callout" hidden aria-labelledby="wasm-title"><h2 id="wasm-title">JavaScript и WebAssembly: одно ядро L2²</h2><p>Сравните вычисление расстояний по текущим данным. Выберите L2² без нормализации. Top-k общий для обоих способов; пошаговое объяснение выше работает независимо. Максимум N × d = 1 000 000, память WASM до 64 МиБ, запуск до 5 секунд.</p><button id="wasm-run" type="button">Сравнить JS и WASM</button> <button id="wasm-cancel" type="button" disabled>Отменить вычисление</button><p id="wasm-output" role="status" style="white-space:pre-line"></p></section>
+      <div class="save-row"><label for="run-note">Моё наблюдение и объяснение<textarea id="run-note" maxlength="20000" rows="2" placeholder="Совпал ли результат с прогнозом? Как я объясняю различие?"></textarea></label><button id="save-run" class="primary">Сохранить опыт</button></div>
+    </section>
+    <section id="panel-material" class="panel" role="tabpanel" aria-labelledby="tab-material" hidden></section>
+    <section id="panel-task" class="panel" role="tabpanel" aria-labelledby="tab-task" hidden></section>
+    <section id="panel-report" class="panel" role="tabpanel" aria-labelledby="tab-report" hidden>
+      <h2>Журнал экспериментов</h2><p>Сохраните обязательные сравнения своей темы и отдельный проверочный случай. В работе №4 разделите настройку и проверку. Журнал общий для всех тем этой активности и попытки. Он сохраняется в этом браузере; для переноса используйте JSON.</p>
+      <div class="export-actions"><label class="import-label">Импорт JSON/CSV<input id="import-journal" type="file" accept=".json,.csv"></label><button id="export-json">↓ JSON с данными и параметрами</button><button id="export-csv">↓ CSV результатов</button><button id="export-report">↓ Краткий отчёт Markdown</button><button id="clear-runs">Очистить журнал</button></div>
+      <p id="export-status" role="status"></p><div id="runs-table"></div>
+      <details><summary>Структура аналитического отчёта</summary><ol><li>Вопрос, контекст и прогноз до запуска.</li><li>Вход, seed, изменяемые параметры и таблица опытов.</li><li>Объяснение механизма, корректности и затрат.</li><li>Контрпример и перенос на новую задачу.</li><li>Вывод, ограничения и файлы для повторения.</li></ol></details>
+    </section>
+    <footer>Структуры и алгоритмы обработки данных · <a href="../docs/sources.md">Источники и ограничения</a></footer>
+  </main>
+  <dialog id="data-dialog" aria-labelledby="editor-title"><h2 id="editor-title">Редактор данных</h2><p>Измените числа, запрос или связи. Направление связи: от строки к указанным вершинам.</p><div id="editor-fields"></div><div class="export-actions"><button id="add-object">Добавить объект</button><button id="remove-object">Удалить последний</button><button id="add-dimension">Добавить признак</button><button id="remove-dimension">Удалить признак</button><button id="set-centers">Задать начальные центры</button></div><p id="editor-error" role="alert"></p><div class="form-actions"><button id="apply-editor" class="primary">Применить данные</button><button id="cancel-editor">Отмена</button></div></dialog>
+<script src="practice-data.js" defer></script><script src="practice-player.js" defer></script></body>
+</html>

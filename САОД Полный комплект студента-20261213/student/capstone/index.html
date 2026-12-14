@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>№5. Поиск по HNSW и Vamana</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="practice-player.css"></head>
+<body><main>
+<header><p class="eyebrow">Работа № 5</p><h1>HNSW и Vamana</h1>
+<p>Заказчику нужна средняя полнота Recall@3 не ниже 0,90. Среди конфигураций, достигших порога на восьми запросах, выберите ту, у которой наименьшее среднее <var>D</var>. Для каждого запроса <var>D</var> показывает, до скольких разных точек поиск вычислил расстояние.</p></header>
+<section id="practice" aria-label="Разбор по шагам"></section><section aria-labelledby="trace-title"><h2 id="trace-title">Поиск по шагам</h2>
+<p>Начните с контроля C01. По координатам четырёх точек найдите ближайшую к запросу вручную. Затем для каждого индекса сравните шаги при ширинах 1 и 3. На каком шаге одна из вершин выпадает из списка?</p>
+<label>Прогноз до серии<textarea id="prediction" rows="2" placeholder="Как ширина повлияет на полноту и D в основной базе? Какой результат опровергнет прогноз?"></textarea></label>
+<div class="choices"><label>Набор<select id="mode"><option value="control">Контроль · 4 точки</option><option value="main">Основная база · 128 точек</option></select></label>
+<label>Индекс<select id="method"><option>HNSW</option><option>Vamana</option></select></label>
+<label>Запрос<select id="query"></select></label><label><span id="width-name">Ширина</span><select id="width"></select></label></div>
+<p id="setup"></p><details><summary>Посмотреть координаты и связи</summary><p id="graph-key"></p><div class="scroll"><table><caption>Векторы и исходящие соседи на выбранном слое</caption><thead><tr><th>ID</th><th>Вектор</th><th>Исходящие соседи</th></tr></thead><tbody id="graph-body"></tbody></table></div></details>
+<div class="trace">
+<div class="step-nav"><div><strong id="step-count"></strong><p id="action" aria-live="polite"></p></div>
+<div class="buttons"><button id="prev" type="button">Назад</button><button id="next" type="button">Следующий шаг</button><button id="last" type="button">К результату</button></div></div>
+<dl><div><dt>Соседи раскрытой вершины</dt><dd id="neighbors"></dd></div><div><dt>Впервые вычисленные расстояния d²</dt><dd id="new"></dd></div><div><dt>Кандидаты к раскрытию</dt><dd id="frontier"></dd></div><div><dt>Сохранённые кандидаты</dt><dd id="retained"></dd></div></dl>
+<p id="trace-result"></p></div>
+<p>В записи «ID [d²]» число в скобках — квадрат расстояния от точки до запроса. При равенстве первой идёт точка с меньшим ID. Если точка уже встречалась в этом поиске, значение D при повторной встрече сохраняется.</p></section>
+<section aria-labelledby="batch-title"><h2 id="batch-title">Серия из 48 опытов</h2>
+<p>Кнопка «Выполнить серию» запускает Q01–Q08 на обоих индексах при ширинах 3, 8 и 16. Для каждой из шести конфигураций вычислите по журналу средний и минимальный Recall@3 и средний D. Сравните с порогом среднюю полноту до округления. При равном минимальном D укажите все подходящие конфигурации. Если порог недостижим, объясните отказ. При любом результате оценка зависит от того, как вы проверили и обосновали решение.</p>
+<div class="buttons"><button id="batch" type="button">Выполнить серию</button> <span id="status" role="status"></span></div>
+<details id="journal"><summary>Журнал основной серии</summary><div class="scroll"><table><thead><tr><th>Запрос</th><th>Индекс</th><th>Ширина</th><th>Ответ</th><th>Эталон</th><th>Совпадений</th><th>Recall@3</th><th>D</th></tr></thead><tbody id="journal-body"></tbody></table></div></details>
+<p>Чтобы разобрать одну строку журнала, вернитесь к разделу «Поиск по шагам», выберите основную базу, тот же запрос, индекс и ширину. Сверьте D по впервые оценённым точкам, затем измените ширину и сравните события.</p>
+<label>Разбор выбранного шага и вывод<textarea id="observation" rows="3" placeholder="Как изменились список кандидатов, ответ и D? Чем обоснован ваш выбор?"></textarea></label>
+<p>В CSV находятся все 48 строк. В JSON также войдут прогноз, вывод и полная последовательность шагов для запроса, индекса и ширины, выбранных сейчас. Эталон рассчитывается один раз на запрос (128 расстояний), построение выполняется один раз для каждого индекса. Поля <code>oracle_distance_calls</code> и <code>build_distance_calls</code> повторяют соответствующие расходы. Учитывайте их отдельно от D.</p>
+<div class="buttons"><button id="json" type="button" disabled>Скачать JSON</button><button id="csv" type="button" disabled>Скачать CSV</button><button id="complete" type="button" disabled>Отметить работу выполненной</button></div>
+<p>Для сдачи загрузите отчёт и один экспорт в задание Moodle. Кнопка «Отметить работу выполненной» сохраняет отметку о прохождении тренажёра. За эту обязательную работу можно получить до 100 баллов по 19 критериям. Её вес в итоговой оценке курса равен 0.</p>
+<p id="storage-status" role="status"></p></section>
+<details><summary>Паспорта индексов и файлы для Python</summary><p id="passports"></p><p><a href="dataset.json" download>База и индексы JSON</a> · <a href="search.py" download>Библиотека Python</a> · <a href="05-hnsw-vamana.ipynb" download>Тетрадь Jupyter</a>. Сохраните все три файла в одну папку, откройте тетрадь в Jupyter и выполните ячейки по порядку. Если работаете в Python, к отчёту и журналу приложите заполненную тетрадь с результатами.</p></details>
+<nav><a href="../moodle/pages/05-ann.html">Условие и таблицы шагов</a></nav></main><script src="setup.js"></script>
+<script src="learning-state.js"></script><script src="data.js"></script><script src="search.js"></script><script src="app.js"></script><script src="practice-data.js" defer></script><script src="practice-player.js" defer></script></body></html>

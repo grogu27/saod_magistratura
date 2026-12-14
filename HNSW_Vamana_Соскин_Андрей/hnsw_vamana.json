@@ -1,0 +1,1524 @@
+{
+  "schema": "ann5-journal-v1",
+  "activity_id": "05-ann",
+  "dataset_id": "ann5-v1",
+  "prediction": "Рост ширины увеличивает D и не уменьшает Recall@3. Опровержение: падение полноты при росте ширины, неизменный D или D при ширине 16 около 128. Правило: средний Recall@3 >= 0,9 до округления, затем минимум среднего D, при равенстве все решения. Устойчивость: без Q01, затем без каждого запроса.",
+  "observation": "Решение: HNSW, ширина 3: средний Recall@3 = 22/24 ~ 0,917, средний D = 21,5 (единственный минимум). HNSW 8: 24/24, D 30,75; HNSW 16: 24/24, D 42,625. Vamana порог не достигает: 20/24, 20/24, 21/24. Прогноз: D растёт во всех 16 парных сравнениях, полнота не падает, но растёт только дважды (Q02 HNSW 3->8; Q03 Vamana 8->16). Q02, HNSW: при ширине 3 на событии 16 отброшены 14, 9, 6, ответ [102,106,2], 1/3, D=27; при ширине 8 сохранены, найдены 70 и 64, 3/3, D=48. Устойчивость: без Q01 и без Q03-Q08 выбор прежний; без Q02 побеждает Vamana 3 (20/21, D~18,14). Граница: 128 точек, 8 запросов, k=3, фиксированные графы; запас над порогом 0,4 совпадения.",
+  "rows": [
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q01",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        127,
+        39,
+        15
+      ],
+      "exact_ids": [
+        127,
+        39,
+        15
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 24,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q01",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        127,
+        39,
+        15
+      ],
+      "exact_ids": [
+        127,
+        39,
+        15
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 32,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q01",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        127,
+        39,
+        15
+      ],
+      "exact_ids": [
+        127,
+        39,
+        15
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 44,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q01",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        127,
+        39,
+        15
+      ],
+      "exact_ids": [
+        127,
+        39,
+        15
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 21,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q01",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        127,
+        39,
+        15
+      ],
+      "exact_ids": [
+        127,
+        39,
+        15
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 22,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q01",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        127,
+        39,
+        15
+      ],
+      "exact_ids": [
+        127,
+        39,
+        15
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 42,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q02",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        102,
+        106,
+        2
+      ],
+      "exact_ids": [
+        70,
+        102,
+        64
+      ],
+      "matches": 1,
+      "recall": 0.3333333333333333,
+      "D": 27,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q02",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        70,
+        102,
+        64
+      ],
+      "exact_ids": [
+        70,
+        102,
+        64
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 48,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q02",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        70,
+        102,
+        64
+      ],
+      "exact_ids": [
+        70,
+        102,
+        64
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 54,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q02",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        110,
+        18,
+        50
+      ],
+      "exact_ids": [
+        70,
+        102,
+        64
+      ],
+      "matches": 0,
+      "recall": 0.0,
+      "D": 13,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q02",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        110,
+        18,
+        12
+      ],
+      "exact_ids": [
+        70,
+        102,
+        64
+      ],
+      "matches": 0,
+      "recall": 0.0,
+      "D": 26,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q02",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        110,
+        18,
+        12
+      ],
+      "exact_ids": [
+        70,
+        102,
+        64
+      ],
+      "matches": 0,
+      "recall": 0.0,
+      "D": 37,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q03",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        115,
+        71,
+        117
+      ],
+      "exact_ids": [
+        115,
+        71,
+        117
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 25,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q03",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        115,
+        71,
+        117
+      ],
+      "exact_ids": [
+        115,
+        71,
+        117
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 30,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q03",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        115,
+        71,
+        117
+      ],
+      "exact_ids": [
+        115,
+        71,
+        117
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 39,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q03",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        71,
+        117,
+        125
+      ],
+      "exact_ids": [
+        115,
+        71,
+        117
+      ],
+      "matches": 2,
+      "recall": 0.6666666666666666,
+      "D": 15,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q03",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        71,
+        117,
+        125
+      ],
+      "exact_ids": [
+        115,
+        71,
+        117
+      ],
+      "matches": 2,
+      "recall": 0.6666666666666666,
+      "D": 21,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q03",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        115,
+        71,
+        117
+      ],
+      "exact_ids": [
+        115,
+        71,
+        117
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 35,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q04",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        22,
+        122,
+        26
+      ],
+      "exact_ids": [
+        22,
+        122,
+        26
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 20,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q04",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        22,
+        122,
+        26
+      ],
+      "exact_ids": [
+        22,
+        122,
+        26
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 24,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q04",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        22,
+        122,
+        26
+      ],
+      "exact_ids": [
+        22,
+        122,
+        26
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 35,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q04",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        22,
+        122,
+        26
+      ],
+      "exact_ids": [
+        22,
+        122,
+        26
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 22,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q04",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        22,
+        122,
+        26
+      ],
+      "exact_ids": [
+        22,
+        122,
+        26
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 28,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q04",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        22,
+        122,
+        26
+      ],
+      "exact_ids": [
+        22,
+        122,
+        26
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 40,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q05",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        50,
+        21,
+        62
+      ],
+      "exact_ids": [
+        50,
+        21,
+        62
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 19,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q05",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        50,
+        21,
+        62
+      ],
+      "exact_ids": [
+        50,
+        21,
+        62
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 28,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q05",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        50,
+        21,
+        62
+      ],
+      "exact_ids": [
+        50,
+        21,
+        62
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 42,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q05",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        50,
+        21,
+        62
+      ],
+      "exact_ids": [
+        50,
+        21,
+        62
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 15,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q05",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        50,
+        21,
+        62
+      ],
+      "exact_ids": [
+        50,
+        21,
+        62
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 19,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q05",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        50,
+        21,
+        62
+      ],
+      "exact_ids": [
+        50,
+        21,
+        62
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 33,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q06",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        84,
+        32,
+        24
+      ],
+      "exact_ids": [
+        84,
+        32,
+        24
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 21,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q06",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        84,
+        32,
+        24
+      ],
+      "exact_ids": [
+        84,
+        32,
+        24
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 29,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q06",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        84,
+        32,
+        24
+      ],
+      "exact_ids": [
+        84,
+        32,
+        24
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 37,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q06",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        84,
+        32,
+        24
+      ],
+      "exact_ids": [
+        84,
+        32,
+        24
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 24,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q06",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        84,
+        32,
+        24
+      ],
+      "exact_ids": [
+        84,
+        32,
+        24
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 29,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q06",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        84,
+        32,
+        24
+      ],
+      "exact_ids": [
+        84,
+        32,
+        24
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 33,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q07",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        53,
+        13,
+        29
+      ],
+      "exact_ids": [
+        53,
+        13,
+        29
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 15,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q07",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        53,
+        13,
+        29
+      ],
+      "exact_ids": [
+        53,
+        13,
+        29
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 27,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q07",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        53,
+        13,
+        29
+      ],
+      "exact_ids": [
+        53,
+        13,
+        29
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 48,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q07",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        53,
+        13,
+        29
+      ],
+      "exact_ids": [
+        53,
+        13,
+        29
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 12,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q07",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        53,
+        13,
+        29
+      ],
+      "exact_ids": [
+        53,
+        13,
+        29
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 25,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q07",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        53,
+        13,
+        29
+      ],
+      "exact_ids": [
+        53,
+        13,
+        29
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 32,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q08",
+      "method": "HNSW",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        80,
+        116,
+        111
+      ],
+      "exact_ids": [
+        80,
+        116,
+        111
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 21,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q08",
+      "method": "HNSW",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        80,
+        116,
+        111
+      ],
+      "exact_ids": [
+        80,
+        116,
+        111
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 28,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "e23f41e15c3bc0c82a55f20a8a0eaf743754b3469b8fd9879e5b6d6075006d93",
+      "query_id": "Q08",
+      "method": "HNSW",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        80,
+        116,
+        111
+      ],
+      "exact_ids": [
+        80,
+        116,
+        111
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 42,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 122073
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q08",
+      "method": "Vamana",
+      "k": 3,
+      "width": 3,
+      "answer_ids": [
+        80,
+        116,
+        111
+      ],
+      "exact_ids": [
+        80,
+        116,
+        111
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 18,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q08",
+      "method": "Vamana",
+      "k": 3,
+      "width": 8,
+      "answer_ids": [
+        80,
+        116,
+        111
+      ],
+      "exact_ids": [
+        80,
+        116,
+        111
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 23,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    },
+    {
+      "activity_id": "05-ann",
+      "dataset_id": "ann5-v1",
+      "index_sha256": "15bd7c37bcc2bc63f625e1a98e3c64dba66318b1ccb2d0d2b6e5241a7a1dcce9",
+      "query_id": "Q08",
+      "method": "Vamana",
+      "k": 3,
+      "width": 16,
+      "answer_ids": [
+        80,
+        116,
+        111
+      ],
+      "exact_ids": [
+        80,
+        116,
+        111
+      ],
+      "matches": 3,
+      "recall": 1.0,
+      "D": 40,
+      "oracle_distance_calls": 128,
+      "build_distance_calls": 154207
+    }
+  ],
+  "sample": {
+    "dataset_id": "ann5-v1",
+    "query_id": "Q02",
+    "method": "HNSW",
+    "width": 3,
+    "step": 16,
+    "trace": [
+      {
+        "action": "start",
+        "level": 3,
+        "current": 23,
+        "neighbors": [],
+        "new_ids": [
+          23
+        ],
+        "frontier": [
+          23
+        ],
+        "retained": [
+          23
+        ],
+        "D": 1
+      },
+      {
+        "action": "expand",
+        "level": 3,
+        "current": 23,
+        "neighbors": [
+          17,
+          115
+        ],
+        "new_ids": [
+          17,
+          115
+        ],
+        "frontier": [],
+        "retained": [
+          23
+        ],
+        "D": 3
+      },
+      {
+        "action": "empty",
+        "level": 3,
+        "current": null,
+        "neighbors": [],
+        "new_ids": [],
+        "frontier": [],
+        "retained": [
+          23
+        ],
+        "D": 3
+      },
+      {
+        "action": "start",
+        "level": 2,
+        "current": 23,
+        "neighbors": [],
+        "new_ids": [],
+        "frontier": [
+          23
+        ],
+        "retained": [
+          23
+        ],
+        "D": 3
+      },
+      {
+        "action": "expand",
+        "level": 2,
+        "current": 23,
+        "neighbors": [
+          61,
+          21,
+          115
+        ],
+        "new_ids": [
+          61,
+          21
+        ],
+        "frontier": [],
+        "retained": [
+          23
+        ],
+        "D": 5
+      },
+      {
+        "action": "empty",
+        "level": 2,
+        "current": null,
+        "neighbors": [],
+        "new_ids": [],
+        "frontier": [],
+        "retained": [
+          23
+        ],
+        "D": 5
+      },
+      {
+        "action": "start",
+        "level": 1,
+        "current": 23,
+        "neighbors": [],
+        "new_ids": [],
+        "frontier": [
+          23
+        ],
+        "retained": [
+          23
+        ],
+        "D": 5
+      },
+      {
+        "action": "expand",
+        "level": 1,
+        "current": 23,
+        "neighbors": [
+          75,
+          25
+        ],
+        "new_ids": [
+          75,
+          25
+        ],
+        "frontier": [
+          75
+        ],
+        "retained": [
+          75
+        ],
+        "D": 7
+      },
+      {
+        "action": "expand",
+        "level": 1,
+        "current": 75,
+        "neighbors": [
+          123,
+          23,
+          67
+        ],
+        "new_ids": [
+          123,
+          67
+        ],
+        "frontier": [
+          123
+        ],
+        "retained": [
+          123
+        ],
+        "D": 9
+      },
+      {
+        "action": "expand",
+        "level": 1,
+        "current": 123,
+        "neighbors": [
+          75,
+          48,
+          39
+        ],
+        "new_ids": [
+          48,
+          39
+        ],
+        "frontier": [
+          48
+        ],
+        "retained": [
+          48
+        ],
+        "D": 11
+      },
+      {
+        "action": "expand",
+        "level": 1,
+        "current": 48,
+        "neighbors": [
+          120,
+          123,
+          76
+        ],
+        "new_ids": [
+          120,
+          76
+        ],
+        "frontier": [
+          76
+        ],
+        "retained": [
+          76
+        ],
+        "D": 13
+      },
+      {
+        "action": "expand",
+        "level": 1,
+        "current": 76,
+        "neighbors": [
+          48,
+          112,
+          102
+        ],
+        "new_ids": [
+          112,
+          102
+        ],
+        "frontier": [
+          102
+        ],
+        "retained": [
+          102
+        ],
+        "D": 15
+      },
+      {
+        "action": "expand",
+        "level": 1,
+        "current": 102,
+        "neighbors": [
+          105,
+          10
+        ],
+        "new_ids": [
+          105,
+          10
+        ],
+        "frontier": [],
+        "retained": [
+          102
+        ],
+        "D": 17
+      },
+      {
+        "action": "empty",
+        "level": 1,
+        "current": null,
+        "neighbors": [],
+        "new_ids": [],
+        "frontier": [],
+        "retained": [
+          102
+        ],
+        "D": 17
+      },
+      {
+        "action": "start",
+        "level": 0,
+        "current": 102,
+        "neighbors": [],
+        "new_ids": [],
+        "frontier": [
+          102
+        ],
+        "retained": [
+          102
+        ],
+        "D": 17
+      },
+      {
+        "action": "expand",
+        "level": 0,
+        "current": 102,
+        "neighbors": [
+          14,
+          106,
+          9,
+          6,
+          82
+        ],
+        "new_ids": [
+          14,
+          106,
+          9,
+          6,
+          82
+        ],
+        "frontier": [
+          106,
+          82,
+          14
+        ],
+        "retained": [
+          102,
+          106,
+          82
+        ],
+        "D": 22
+      },
+      {
+        "action": "expand",
+        "level": 0,
+        "current": 106,
+        "neighbors": [
+          126,
+          102,
+          110,
+          46,
+          2,
+          54
+        ],
+        "new_ids": [
+          126,
+          110,
+          46,
+          2,
+          54
+        ],
+        "frontier": [
+          2,
+          110,
+          82,
+          14
+        ],
+        "retained": [
+          102,
+          106,
+          2
+        ],
+        "D": 27
+      },
+      {
+        "action": "expand",
+        "level": 0,
+        "current": 2,
+        "neighbors": [
+          106,
+          126,
+          46
+        ],
+        "new_ids": [],
+        "frontier": [
+          110,
+          82,
+          14
+        ],
+        "retained": [
+          102,
+          106,
+          2
+        ],
+        "D": 27
+      },
+      {
+        "action": "boundary",
+        "level": 0,
+        "current": 110,
+        "neighbors": [],
+        "new_ids": [],
+        "frontier": [
+          82,
+          14
+        ],
+        "retained": [
+          102,
+          106,
+          2
+        ],
+        "D": 27
+      }
+    ]
+  }
+}

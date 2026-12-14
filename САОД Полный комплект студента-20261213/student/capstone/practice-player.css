@@ -1,0 +1,66 @@
+#practice {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 1rem 0;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  border: 1px solid #93a6b0;
+  border-radius: .65rem;
+  background: #fff;
+  color: #172f39;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#practice [hidden], #practice[hidden] { display: none !important; }
+#practice h2, #practice h3, #practice p { margin: 0 0 .65rem; }
+#practice h2 { font-size: 1.35rem; }
+#practice h3 { font-size: 1.12rem; }
+#practice .practice-input { margin-top: .8rem; }
+#practice .practice-input strong { display: block; }
+#practice .practice-mode, #practice [data-role="variant-label"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.75rem;
+  color: #172f39;
+  font-size: 1rem;
+}
+#practice .practice-mode input { width: 1.1rem; height: 1.1rem; margin: 0; }
+#practice .practice-frame {
+  background: #f0f5f7;
+  border-inline-start: .25rem solid #216276;
+  margin: .55rem 0 .8rem;
+  padding: .8rem 1rem;
+}
+#practice [data-role="step"] { color: #315669; font-weight: 600; }
+#practice dl, #practice dd { margin: 0; }
+#practice dt { margin-top: .55rem; font-weight: 650; }
+#practice fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+#practice legend { padding: 0; margin-bottom: .45rem; font-weight: 650; }
+#practice .practice-controls, #practice .practice-choices { display: flex; flex-wrap: wrap; gap: .45rem; }
+#practice button, #practice select {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 2.75rem;
+  height: auto;
+  width: auto;
+  margin: 0;
+  padding: .4rem .8rem;
+  border: 1px solid #637d89;
+  border-radius: .35rem;
+  background: #fff;
+  color: #173c4b;
+  font: inherit;
+  white-space: normal;
+  text-align: start;
+}
+#practice [data-act="next"]:enabled { background: #18536a; color: #fff; }
+#practice button:disabled { background: #eff2f4; color: #52646c; cursor: default; opacity: 1; }
+#practice button:enabled:hover { text-decoration: underline; }
+#practice :focus-visible { outline: 3px solid #8c4600; outline-offset: 2px; }
+#practice [data-act="skip"] { margin-top: .45rem; }
+#practice [data-role="feedback"]:not(:empty) { margin-top: .6rem; }
+#practice .practice-controls { margin-top: .75rem; }
